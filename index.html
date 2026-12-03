@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Experiência de compra em primeira pessoa no supermercado VIVAZZ.">
+  <title>VIVAZZ · Smart Market</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game" aria-label="Supermercado Vivazz em 3D">
+    <div id="viewport"></div>
+    <header><b>VIVAZZ<span>.</span></b><span class="brand-caption">SMART MARKET</span><button id="camera" aria-pressed="false" title="Alternar câmera (C)">▧ <span>Visão geral</span></button><button id="demo">Demonstração</button><button id="reset" title="Reiniciar compra"><span aria-hidden="true">↻</span> <span>Reiniciar</span></button></header>
+    <aside id="panel" aria-label="Navegação">
+      <div class="eyebrow">PRÓXIMA ETAPA</div>
+      <h1 id="stage">Retire seu carrinho</h1>
+      <p id="hint"></p>
+      <canvas id="map" width="552" height="316" aria-label="Mapa do supermercado"></canvas>
+      <div class="meter"><i id="meter"></i></div>
+      <span id="progress">0 / 10 itens</span>
+      <div id="identity"></div>
+    </aside>
+    <button id="cart-toggle" aria-haspopup="dialog" aria-controls="cart" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.5 11h11L21 7H6m3 12h.01M18 19h.01"/></svg><span>Carrinho</span><strong id="total">R$ 0,00</strong><kbd>T</kbd></button>
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="cart-header"><h2 id="cart-title">Carrinho digital</h2><button id="cart-close" aria-label="Fechar carrinho">×</button></div>
+      <div class="cart-body">
+        <h3>Produtos adicionados</h3>
+        <p id="empty">Seu carrinho está vazio.</p>
+        <table id="basket"><caption class="visually-hidden">Produtos e preços</caption><thead><tr><th>Produto</th><th>Qtd.</th><th>Unitário</th><th>Subtotal</th></tr></thead><tbody></tbody></table>
+        <p id="discount"></p>
+        <h3>Lista de compras</h3><ol id="list"></ol>
+        <div id="actions"></div>
+      </div>
+      <div class="cart-total"><span>Total da compra</span><strong id="cart-total">R$ 0,00</strong></div>
+    </dialog>
+    <div id="reticle" aria-hidden="true"></div>
+    <button id="tablet-toggle" hidden>Usar tablet <kbd>G</kbd></button>
+    <div id="tablet-tools" hidden>
+      <input id="tablet-search" type="search" placeholder="Pesquisar produtos" aria-label="Pesquisar produtos do tablet" maxlength="46" hidden>
+      <button id="tablet-exit">Voltar à compra <kbd>Esc</kbd></button>
+    </div>
+    <div id="toast" role="status"></div>
+    <button id="interact">Interagir <kbd>E</kbd></button>
+    <nav id="drive" aria-label="Controles direcionais"><button data-key="w" aria-label="Avançar">↑</button><button data-key="a" aria-label="Mover para a esquerda">←</button><button data-key="s" aria-label="Recuar">↓</button><button data-key="d" aria-label="Mover para a direita">→</button></nav>
+    <footer><span><kbd>WASD</kbd> Mover</span><span>Mouse · clique ou arraste para olhar</span><span><kbd>E</kbd> Interagir</span><span><kbd>F</kbd> Coletar</span></footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
